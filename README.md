@@ -1,6 +1,20 @@
-# Customer Segmentation with K-Means
+# Customer Segmentation
 
-Explore customer segments using age, income, and spending score. The baseline compares two through eight clusters on standardized features and prints readable segment profiles.
+Finds segments from age, income, and spending score and compares cluster counts without labels.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | Python · K-means · scikit-learn |
+| Entry point | [`baseline.py`](baseline.py) |
+| Focus | clustering · kmeans · customer-segmentation · scikit-learn |
+
+## How it works
+
+`Standardized features → k-means search → silhouette selection → segments and export`
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements.txt
@@ -11,6 +25,18 @@ Run `python baseline.py --export segments.csv` to save the assignments. Silhouet
 
 The [exploratory notebook](Kmeans%20Clustering%20plus%202D%20and%203D%20visualization.ipynb) shows the elbow method and 2D/3D visualizations. The benchmark excludes customer IDs and gender from clustering.
 
-## Example result
+## Verification
 
-Six clusters had the highest silhouette score in the comparison on the bundled sample (**0.427**).
+Six clusters produced the highest silhouette score in the explored range on the bundled sample, 0.427.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`baseline.py`](baseline.py) | Cluster selection and export |
+| [`Kmeans Clustering plus 2D and 3D visualization.ipynb`](Kmeans%20Clustering%20plus%202D%20and%203D%20visualization.ipynb) | Notebook |
+| [`Mall_Customers.csv`](Mall_Customers.csv) | Input sample |
+
+## Scope
+
+The internal metric measures separation in the sample. Additional data would be needed to judge stability.
